@@ -244,9 +244,9 @@
 
       <div class="row">
         <div class="field">
-          <label>Drive Time</label>
-          <input type="number" name="driveTime" min="0" step="0.25" placeholder="hrs" />
-          <p class="hint">e.g. 1.5 = 1h 30m</p>
+          <label>Drive Time (minutes) </label>
+          <input type="number" name="driveTime" min="0" step="0.1" placeholder="mins" />
+          <p class="hint">e.g. 45 = 45 min</p>
         </div>
         <div class="field">
           <label>Work Time</label>
@@ -340,7 +340,7 @@
 
     function calcTotal() {
       const pay   = parseFloat(form.payRate.value)   || 0;
-      const drive = parseFloat(form.driveTime.value) || 0;
+      const drive = (parseFloat(form.driveTime.value) || 0) / 60;
       const work  = parseFloat(form.workTime.value)  || 0;
       const grat  = parseFloat(form.gratuity.value)  || 0;
       return (pay * (drive + work)) + grat;
@@ -363,7 +363,7 @@
         name:      form.name.value,
         date:      form.date.value,         // ISO string e.g. "2026-07-01"
         payRate:   form.payRate.value   || '0',
-        driveTime: form.driveTime.value || '0',
+        driveTime: String((parseFloat(form.driveTime.value) || 0) / 60),
         workTime:  form.workTime.value  || '0',
         gratuity:  form.gratuity.value  || '0',
       });
